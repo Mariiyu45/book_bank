@@ -1,8 +1,4 @@
-# Book Bank Management System — Module 5: System Implementation
-
-PHP + MySQL (XAMPP) prototype implementing the design from Modules 1–4:
-SRS, database schema, class diagram, and UI wireframes (Login, Member
-Dashboard, Search & Reservation, Librarian Dashboard, Mobile view).
+# Book Bank Management System 
 
 ## What this delivers (per the course outline, Module 5)
 
@@ -20,15 +16,11 @@ Dashboard, Search & Reservation, Librarian Dashboard, Mobile view).
    e.g. `C:\xampp\htdocs\bookbank` or `/Applications/XAMPP/htdocs/bookbank`.
 3. Start **Apache** and **MySQL** from the XAMPP Control Panel.
 4. Open `http://localhost/phpmyadmin`, click **Import**, and import
-   `sql/schema.sql`. This creates the `bookbank_db` database, all seven
-   tables from the Module 2/3 design, and a handful of sample books.
-5. In your browser, visit `http://localhost/bookbank/seed.php` **once**.
-   This creates two demo logins using PHP's `password_hash()`:
+   `sql/schema.sql`. This creates the `bookbank_db` database
+5. The test logins are:
    - Librarian: `admin@bookbank.local` / `admin123`
    - Member: `jane@student.tuk.ac.ke` / `student123`
-6. Delete `seed.php` after running it (it's a one-time setup script, not
-   part of the live app).
-7. Go to `http://localhost/bookbank/index.php` and sign in.
+6. Go to `http://localhost/bookbank/index.php` and sign in.
 
 ## Project structure
 
@@ -67,11 +59,3 @@ bookbank/
 - **Concurrency safety:** borrow/return/fulfil actions use `SELECT ... FOR
   UPDATE` inside a transaction so two members can't grab the same last copy
 
-## Next steps toward Module 6 (Testing, Deployment & Final Demo)
-
-- Write unit tests for `calculate_fine()` and the borrow/return flow
-- Black-box test the reservation queue with 2+ members reserving the same title
-- Deploy the static assets; for the PHP/MySQL backend itself, document the
-  XAMPP setup steps above as the "deployment" since this stack needs a
-  PHP+MySQL host (shared hosting, a VPS, or InfinityFree/000webhost for a
-  free option) rather than a static host like GitHub Pages/Vercel.
